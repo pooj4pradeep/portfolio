@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pooja — CS/AI-ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #10091f;
+    --bg2: #180f2e;
+    --hot: #ff3d81;
+    --cyan: #33f0ff;
+    --lime: #d4ff3d;
+    --violet: #8b5cf6;
+    --card: rgba(255,255,255,0.05);
+    --border: rgba(255,255,255,0.12);
+    --text: #f4f1fb;
+    --muted: #b3a9cc;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: radial-gradient(circle at 15% 10%, #26123f 0%, var(--bg) 45%), var(--bg);
+    color:var(--text);
+    font-family:'Space Grotesk', sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--hot); color:#10091f;}
+
+  /* Scroll progress bar */
+  #progress{
+    position:fixed; top:0; left:0; height:4px; width:0%;
+    background:linear-gradient(90deg,var(--hot),var(--cyan),var(--lime));
+    z-index:999; transition:width .1s linear;
+  }
+
+  /* NAV */
+  nav{
+    position:fixed; top:0; width:100%; z-index:100;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 6vw;
+    backdrop-filter: blur(10px);
+    background:rgba(16,9,31,0.55);
+    border-bottom:1px solid var(--border);
+  }
+  .logo{font-family:'Sora',sans-serif; font-weight:800; font-size:1.3rem; letter-spacing:-0.5px;}
+  .logo span{color:var(--lime);}
+  nav ul{list-style:none; display:flex; gap:32px;}
+  nav a{color:var(--muted); text-decoration:none; font-size:0.95rem; font-weight:500; transition:color .25s;}
+  nav a:hover{color:var(--cyan);}
+
+  /* HERO */
+  header{
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+    padding:0 6vw; position:relative;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; color:var(--lime); font-size:0.85rem;
+    letter-spacing:2px; text-transform:uppercase; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:8px; height:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 12px var(--lime); animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.3;}}
+
+  h1{
+    font-family:'Sora', sans-serif; font-weight:800;
+    font-size:clamp(2.6rem, 7vw, 5.6rem); line-height:1.02; letter-spacing:-2px;
+  }
+  h1 .grad{
+    background:linear-gradient(90deg,var(--hot),var(--violet) 45%, var(--cyan));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  header p.sub{
+    max-width:640px; margin-top:26px; font-size:1.15rem; color:var(--muted); line-height:1.6;
+  }
+  .hero-actions{display:flex; gap:16px; margin-top:38px; flex-wrap:wrap;}
+  .btn{
+    padding:14px 28px; border-radius:100px; font-weight:600; text-decoration:none;
+    font-size:0.95rem; transition:transform .25s, box-shadow .25s;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-fill{background:linear-gradient(90deg,var(--hot),var(--violet)); color:#fff; box-shadow:0 10px 30px -8px rgba(255,61,129,0.6);}
+  .btn-outline{border:1.5px solid var(--border); color:var(--text);}
+  .btn:hover{transform:translateY(-3px);}
+  .btn-outline:hover{border-color:var(--cyan); color:var(--cyan);}
+
+  .hero-tags{display:flex; gap:10px; flex-wrap:wrap; margin-top:48px;}
+  .tag{
+    font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--cyan);
+    border:1px solid rgba(51,240,255,0.35); padding:6px 14px; border-radius:8px;
+    background:rgba(51,240,255,0.06);
+  }
+
+  .scroll-hint{
+    position:absolute; bottom:34px; left:6vw; font-family:'JetBrains Mono',monospace;
+    color:var(--muted); font-size:0.75rem; display:flex; align-items:center; gap:8px;
+  }
+  .scroll-hint .line{width:1px; height:34px; background:linear-gradient(var(--muted),transparent); animation:drop 1.8s infinite;}
+  @keyframes drop{0%{transform:scaleY(0); transform-origin:top;} 50%{transform:scaleY(1); transform-origin:top;} 51%{transform-origin:bottom;} 100%{transform:scaleY(0); transform-origin:bottom;}}
+
+  section{padding:120px 6vw;}
+  .section-head{margin-bottom:56px;}
+  .section-num{font-family:'JetBrains Mono',monospace; color:var(--hot); font-size:0.85rem; letter-spacing:2px;}
+  .section-title{font-family:'Sora',sans-serif; font-size:clamp(1.8rem,4vw,2.8rem); font-weight:800; margin-top:8px;}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:60px; align-items:start;}
+  .about-grid p{color:var(--muted); font-size:1.08rem; line-height:1.85; margin-bottom:18px;}
+  .stat-card{
+    background:var(--card); border:1px solid var(--border); border-radius:18px; padding:26px;
+    margin-bottom:16px; transition:border-color .25s, transform .25s;
+  }
+  .stat-card:hover{border-color:var(--lime); transform:translateX(-4px);}
+  .stat-card h3{font-family:'Sora',sans-serif; font-size:2.2rem; background:linear-gradient(90deg,var(--lime),var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .stat-card p{color:var(--muted); font-size:0.9rem; margin-top:4px;}
+
+  /* SKILLS */
+  .skill-cloud{display:flex; flex-wrap:wrap; gap:14px;}
+  .skill-pill{
+    padding:12px 22px; border-radius:100px; font-weight:600; font-size:0.95rem;
+    border:1px solid var(--border); cursor:default; transition:all .3s;
+    background:var(--card);
+  }
+  .skill-pill:nth-child(4n+1):hover{background:var(--hot); border-color:var(--hot); color:#10091f; transform:scale(1.08) rotate(-2deg);}
+  .skill-pill:nth-child(4n+2):hover{background:var(--cyan); border-color:var(--cyan); color:#10091f; transform:scale(1.08) rotate(2deg);}
+  .skill-pill:nth-child(4n+3):hover{background:var(--lime); border-color:var(--lime); color:#10091f; transform:scale(1.08) rotate(-2deg);}
+  .skill-pill:nth-child(4n+4):hover{background:var(--violet); border-color:var(--violet); color:#fff; transform:scale(1.08) rotate(2deg);}
+
+  /* EXPERIENCE - timeline */
+  .timeline{position:relative; padding-left:36px; border-left:2px solid var(--border);}
+  .t-item{position:relative; margin-bottom:52px;}
+  .t-item::before{
+    content:''; position:absolute; left:-43px; top:4px; width:16px; height:16px; border-radius:50%;
+    background:var(--bg); border:3px solid var(--hot); box-shadow:0 0 0 4px rgba(255,61,129,0.15);
+  }
+  .t-item:nth-child(even)::before{border-color:var(--cyan); box-shadow:0 0 0 4px rgba(51,240,255,0.15);}
+  .t-role{font-family:'Sora',sans-serif; font-weight:700; font-size:1.3rem;}
+  .t-meta{font-family:'JetBrains Mono',monospace; color:var(--lime); font-size:0.85rem; margin:6px 0 12px;}
+  .t-item p{color:var(--muted); line-height:1.7; max-width:640px;}
+
+  /* PROJECTS */
+  .proj-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:24px;}
+  .proj-card{
+    background:var(--card); border:1px solid var(--border); border-radius:20px; padding:30px;
+    position:relative; overflow:hidden; transition:transform .3s, border-color .3s;
+  }
+  .proj-card::after{
+    content:''; position:absolute; inset:0; opacity:0; transition:opacity .35s;
+    background:radial-gradient(circle at 80% 0%, rgba(255,61,129,0.18), transparent 60%);
+  }
+  .proj-card:hover{transform:translateY(-8px); border-color:var(--hot);}
+  .proj-card:hover::after{opacity:1;}
+  .proj-card h3{font-family:'Sora',sans-serif; font-size:1.3rem; margin-bottom:10px; position:relative;}
+  .proj-card p{color:var(--muted); font-size:0.95rem; line-height:1.65; margin-bottom:16px; position:relative;}
+  .proj-stack{display:flex; flex-wrap:wrap; gap:8px; position:relative;}
+  .proj-stack span{
+    font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--cyan);
+    border:1px solid rgba(51,240,255,0.3); padding:4px 10px; border-radius:6px;
+  }
+
+  /* INTERESTS */
+  .chip-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .chip{
+    padding:16px 24px; border-radius:16px; background:var(--card); border:1px solid var(--border);
+    display:flex; flex-direction:column; gap:6px; min-width:150px;
+  }
+  .chip strong{font-family:'Sora',sans-serif; color:var(--lime);}
+  .chip span{color:var(--muted); font-size:0.85rem;}
+
+  /* CONTACT */
+  #contact{text-align:center;}
+  #contact .section-title{font-size:clamp(2.2rem,6vw,4rem);}
+  #contact p{color:var(--muted); max-width:560px; margin:20px auto 40px; font-size:1.1rem;}
+  .contact-links{display:flex; justify-content:center; gap:18px; flex-wrap:wrap;}
+
+  footer{text-align:center; padding:36px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); font-family:'JetBrains Mono',monospace;}
+
+  [data-reveal]{opacity:0; transform:translateY(30px); transition:opacity .7s ease, transform .7s ease;}
+  [data-reveal].in{opacity:1; transform:translateY(0);}
+
+  @media(max-width:800px){
+    .about-grid{grid-template-columns:1fr;}
+    nav ul{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <div class="logo">POOJA PRADEEP<span>.</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header>
+  <div class="eyebrow">Open to Data / AI-ML roles · Ernakulam, Kerala</div>
+  <h1>Building <span class="grad">intelligent systems</span><br>that ship, not just demo.</h1>
+  <p class="sub">I'm Pooja — a B.Tech CSE student wiring together ML pipelines, full-stack apps, and a little bit of chaos energy. From resume-ranking models to hostel-fee platforms, I like taking ideas from blank notebook to production.</p>
+  <div class="hero-actions">
+    <a href="#projects" class="btn btn-fill">See the work ⚡</a>
+    <a href="Pooja_Resume.pdf" download class="btn btn-outline">Download Resume ↓</a>
+    <a href="#contact" class="btn btn-outline">Let's talk →</a>
+  </div>
+  <div class="hero-tags">
+    <span class="tag">Python</span>
+    <span class="tag">FastAPI</span>
+    <span class="tag">Flutter</span>
+    <span class="tag">MongoDB</span>
+    <span class="tag">AI/ML</span>
+  </div>
+  <div class="scroll-hint"><div class="line"></div>SCROLL</div>
+</header>
+
+<section id="about">
+  <div class="section-head" data-reveal>
+    <div class="section-num">01 / ABOUT</div>
+    <div class="section-title">Currently: student. Actually: builder.</div>
+  </div>
+  <div class="about-grid">
+    <div data-reveal>
+      <p>I'm a Computer Science Engineering student at College of Engineering Kidangoor (KTU, Class of 2027). I don't just study models — I ship them: resume-screening pipelines, payment-integrated fee platforms, ML-powered mobile apps.</p>
+      <p>Off-screen, I bring the same intensity to the court — Kabaddi, Volleyball, and Handball keep my reflexes as sharp as my debugging instincts. I'm fluent in English, native in Malayalam, and always looking for the next hard problem.</p>
+    </div>
+    <div data-reveal>
+      <div class="stat-card"><h3>2027</h3><p>Expected graduation, B.Tech CSE</p></div>
+      <div class="stat-card"><h3>2+</h3><p>ML/Data internships completed</p></div>
+      <div class="stat-card"><h3>3</h3><p>End-to-end shipped projects</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head" data-reveal>
+    <div class="section-num">02 / TOOLKIT</div>
+    <div class="section-title">What I build with</div>
+  </div>
+  <div class="skill-cloud" data-reveal>
+    <div class="skill-pill">Python</div>
+    <div class="skill-pill">C</div>
+    <div class="skill-pill">Dart</div>
+    <div class="skill-pill">HTML / CSS</div>
+    <div class="skill-pill">FastAPI</div>
+    <div class="skill-pill">Flutter</div>
+    <div class="skill-pill">MongoDB</div>
+    <div class="skill-pill">MySQL</div>
+    <div class="skill-pill">Pandas</div>
+    <div class="skill-pill">Machine Learning</div>
+    <div class="skill-pill">LLM Integration</div>
+    <div class="skill-pill">REST APIs</div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-head" data-reveal>
+    <div class="section-num">03 / EXPERIENCE</div>
+    <div class="section-title">Where I've been building</div>
+  </div>
+  <div class="timeline">
+    <div class="t-item" data-reveal>
+      <div class="t-role">AI/ML Intern — Techmindz</div>
+      <div class="t-meta">Infopark, Kochi · June 2026 – Present</div>
+      <p>Working on applied AI/ML projects, contributing to real pipelines and model integration in a production tech environment.</p>
+    </div>
+    <div class="t-item" data-reveal>
+      <div class="t-role">Data Science / ML Intern — Techmaghi</div>
+      <div class="t-meta">Infopark, Kochi · June 2025</div>
+      <p>Built a Fake News Detection System using NLP and a Movie Recommendation System using collaborative and content-based filtering, with data preprocessing and visualization in Pandas, Matplotlib, and Seaborn.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-head" data-reveal>
+    <div class="section-num">04 / PROJECTS</div>
+    <div class="section-title">Things I've shipped</div>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-card" data-reveal>
+      <h3>🎓 Student Result Evaluation System</h3>
+      <p>A full-stack web app for managing and evaluating student academic results, with RESTful APIs for backend processing and a responsive, interactive frontend.</p>
+      <div class="proj-stack"><span>HTML/CSS/JS</span><span>Python</span><span>FastAPI</span><span>MongoDB</span></div>
+    </div>
+    <div class="proj-card" data-reveal>
+      <h3>📚 Library Management System</h3>
+      <p>A desktop application managing book issue/return flows and borrower records, with automated fine calculation logic.</p>
+      <div class="proj-stack"><span>Java Swing</span><span>JDBC</span><span>MySQL</span></div>
+    </div>
+    <div class="proj-card" data-reveal>
+      <h3>👁️ AI Study Focus Monitor</h3>
+      <p>A real-time monitoring system for drowsiness detection, blink tracking, and focus analysis using Eye Aspect Ratio (EAR) and facial landmark detection.</p>
+      <div class="proj-stack"><span>Python</span><span>Computer Vision</span><span>SciPy</span></div>
+    </div>
+    <div class="proj-card" data-reveal>
+      <h3>🏠 Hostel Fee Management System</h3>
+      <p>A three-role platform (Officer, Warden, Student) that digitizes hostel fee tracking — with Razorpay integration and webhook-based automatic payment confirmation replacing manual UPI verification.</p>
+      <div class="proj-stack"><span>Flutter</span><span>FastAPI</span><span>MongoDB</span><span>Razorpay</span></div>
+    </div>
+    <div class="proj-card" data-reveal>
+      <h3>📄 Resume Screening & Ranking System</h3>
+      <p>An ML portfolio project combining classic ML models with LLM-based resume parsing to automatically screen and rank candidates against job criteria.</p>
+      <div class="proj-stack"><span>Python</span><span>Jupyter</span><span>Anthropic API</span><span>ML</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="section-head" data-reveal>
+    <div class="section-num">05 / CERTIFICATIONS & ACHIEVEMENTS</div>
+    <div class="section-title">Proof of the grind</div>
+  </div>
+  <div class="timeline">
+    <div class="t-item" data-reveal>
+      <div class="t-role">AI for Students: Build Your Own Generative AI Model</div>
+      <div class="t-meta">Workshop · NxtWave · April 2024</div>
+    </div>
+    <div class="t-item" data-reveal>
+      <div class="t-role">Python Programming Basics</div>
+      <div class="t-meta">Workshop · MaxTechnologies · October 2023</div>
+    </div>
+    <div class="t-item" data-reveal>
+      <div class="t-role">Industrial Visits</div>
+      <div class="t-meta">UST Global, Kochi (Jan 2026) · Spectrum Softtech Solutions Pvt. Ltd. (Mar 2025)</div>
+    </div>
+    <div class="t-item" data-reveal>
+      <div class="t-role">Certificate of Achievement — Volunteer</div>
+      <div class="t-meta">Rhythm Renegades, Lumiere '25 · College of Engineering Kidangoor · March 2025</div>
+    </div>
+  </div>
+</section>
+
+<section id="interests">
+  <div class="section-head" data-reveal>
+    <div class="section-num">06 / BEYOND CODE</div>
+    <div class="section-title">On the field</div>
+  </div>
+  <div class="chip-row" data-reveal>
+    <div class="chip"><strong>Kabaddi</strong><span>Competitive player</span></div>
+    <div class="chip"><strong>Volleyball</strong><span>Competitive player</span></div>
+    <div class="chip"><strong>Handball</strong><span>Competitive player</span></div>
+    <div class="chip"><strong>Content Creation</strong><span>Kids' ebooks & video</span></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-num" data-reveal>07 / CONTACT</div>
+  <div class="section-title" data-reveal>Let's build something ⚡</div>
+  <p data-reveal>Open to Data Analyst, AI/ML, and software roles. Reach out — I reply fast and I ship faster.</p>
+  <div class="contact-links" data-reveal>
+    <a href="mailto:poojapradeep046@gmail.com" class="btn btn-fill">Email Me</a>
+    <a href="Pooja_Resume.pdf" download class="btn btn-outline">Download Resume ↓</a>
+    <a href="https://www.linkedin.com/in/pooja-pradeep-08921b411?utm_source=share_via&utm_content=profile&utm_medium=member_ios" class="btn btn-outline">LinkedIn</a>
+    <a href="https://github.com/pooj4pradeep" class="btn btn-outline">GitHub</a>
+  </div>
+</section>
+
+<footer>© 2026 Pooja · Designed & coded with way too much enthusiasm</footer>
+
+<script>
+  // scroll progress
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+  });
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+  }, {threshold:0.15});
+  document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
